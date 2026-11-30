@@ -173,7 +173,7 @@ header dl div {
 }
 
 header dl dt {
-  width: 100px;
+  width: 130px;
 }
 
 header dl dd {
@@ -203,32 +203,55 @@ header dl .cake::before {
 
 
 /* main */
+/* メイン */
 main {
   width: 100%;
   padding: 60px 20px;
 }
 
+/* 写真ギャラリー */
 .image-gallery {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 248px));
-  gap: 20px;
-  justify-content: center;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
 }
 
+/* 写真の基本設定 */
 .image-item {
-  width: 100%;
-  aspect-ratio: 1 / 1;
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  width: 100%;
 }
 
+/* 1段目：3枚 */
+.image-item:nth-child(-n+3) {
+  grid-column: span 2;
+  aspect-ratio: 3 / 4;
+}
+
+/* 2段目：2枚 */
+.image-item:nth-child(4),
+.image-item:nth-child(5) {
+  grid-column: span 3;
+  aspect-ratio: 16 / 9;
+}
+
+/* 3段目：3枚 */
+.image-item:nth-child(n+6) {
+  grid-column: span 2;
+  aspect-ratio: 3 / 4;
+}
+
+/* 画像 */
 .image-item img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  border-radius: inherit;
   transition: transform 0.3s ease;
 }
 
@@ -238,6 +261,18 @@ main {
     transform: scale(1.05);
   }
 }
+
+/* スマートフォン */
+@media screen and (max-width: 767px) {
+  main {
+    padding: 40px 12px;
+  }
+
+  .image-gallery {
+    gap: 8px;
+  }
+}
+
 
 
 /* footer */
@@ -273,22 +308,8 @@ footer small {
     left: -100px;
   }
 
-  /* メイン */
-  main {
-    padding: 40px 15px;
-  }
-
-  .image-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .image-item {
-    border-radius: 12px;
-  }
-
   /* プロフィール */
   header dl dt {
-    width: 85px;
+    width: 120px;
   }
 }
